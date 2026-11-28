@@ -2,12 +2,20 @@
 
 {% block content %}
 <h1>Plans</h1>
+
+{% if session.get("role") == "admin" %}
+<a href="/plans/add" class="btn btn-dark mb-3">Add Plan</a>
+{% endif %}
+
 <table class="table table-bordered bg-white">
     <tr>
         <th>Name</th>
         <th>Price</th>
         <th>Data (GB)</th>
         <th>Validity (days)</th>
+        {% if session.get("role") == "admin" %}
+        <th>Actions</th>
+        {% endif %}
     </tr>
     {% for plan in plans %}
     <tr>
@@ -15,6 +23,12 @@
         <td>{{ plan.price }}</td>
         <td>{{ plan.data_gb }}</td>
         <td>{{ plan.validity_days }}</td>
+        {% if session.get("role") == "admin" %}
+        <td>
+            <a href="/plans/edit/{{ plan.id }}" class="btn btn-sm btn-secondary">Edit</a>
+            <a href="/plans/delete/{{ plan.id }}" class="btn btn-sm btn-danger">Delete</a>
+        </td>
+        {% endif %}
     </tr>
     {% endfor %}
 </table>

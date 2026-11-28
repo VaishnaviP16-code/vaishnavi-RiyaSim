@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{% if plan %}Edit Plan{% else %}Add Plan{% endif %}</h1>
+<form method="POST" class="w-50">
+    <div class="mb-3">
+        <label>Name</label>
+        <input type="text" name="name" class="form-control" value="{{ plan.name if plan else '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Price</label>
+        <input type="text" name="price" class="form-control" value="{{ plan.price if plan else '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Data (GB)</label>
+        <input type="text" name="data_gb" class="form-control" value="{{ plan.data_gb if plan else '' }}">
+    </div>
+    <div class="mb-3">
+        <label>Validity (days)</label>
+        <input type="text" name="validity_days" class="form-control" value="{{ plan.validity_days if plan else '' }}">
+    </div>
+    <button type="submit" class="btn btn-dark">Save</button>
+</form>
+{% endblock %}
