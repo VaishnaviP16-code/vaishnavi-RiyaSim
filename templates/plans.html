@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Plans</h1>
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Data (GB)</th>
+        <th>Validity (days)</th>
+    </tr>
+    {% for plan in plans %}
+    <tr>
+        <td>{{ plan.name }}</td>
+        <td>{{ plan.price }}</td>
+        <td>{{ plan.data_gb }}</td>
+        <td>{{ plan.validity_days }}</td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
