@@ -2,5 +2,6 @@
 
 {% block content %}
 <h1>Dashboard</h1>
-<p>Logged in as: {{ session["username"] }} ({{ session["role"] }})</p>
+<p>Username: {{ session["username"] }}</p>
+<p>Role: {{ session["role"] }}</p>
 {% endblock %}
