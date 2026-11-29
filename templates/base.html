@@ -7,12 +7,13 @@
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-    <nav class="navbar navbar-dark bg-dark">
+   <nav class="navbar navbar-dark bg-dark">
         <div class="container">
             <a class="navbar-brand" href="/">RIYA SIM</a>
             <div>
                 <a class="text-white me-3" href="/plans">Plans</a>
                 {% if session.get("username") %}
+                    <a class="text-white me-3" href="/sims">SIMs</a>
                     <a class="text-white me-3" href="/dashboard">Dashboard</a>
                     <a class="text-white" href="/logout">Logout</a>
                 {% else %}
