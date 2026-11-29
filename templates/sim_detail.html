@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>SIM Details</h1>
+<p>Phone number: {{ sim.phone_number }}</p>
+<p>Plan: {{ sim.plan.name }}</p>
+<p>Status: {{ sim.status }}</p>
+<p>Owner: {{ sim.owner.username }}</p>
+<a href="/sims" class="btn btn-dark">Back</a>
+{% endblock %}

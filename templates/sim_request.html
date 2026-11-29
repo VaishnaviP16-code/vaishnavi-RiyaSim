@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>Request a SIM</h1>
+<form method="POST" class="w-50">
+    <div class="mb-3">
+        <label>Choose a plan</label>
+        <select name="plan_id" class="form-select">
+            {% for plan in plans %}
+            <option value="{{ plan.id }}">{{ plan.name }} - {{ plan.price }} ({{ plan.data_gb }} GB)</option>
+            {% endfor %}
+        </select>
+    </div>
+    <button type="submit" class="btn btn-dark">Request SIM</button>
+</form>
+{% endblock %}

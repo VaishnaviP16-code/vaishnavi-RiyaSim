@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h1>{% if session.get("role") == "admin" %}All SIM Cards{% else %}My SIM Cards{% endif %}</h1>
+
+{% if session.get("role") != "admin" %}
+<a href="/sims/request" class="btn btn-dark mb-3">Request a SIM</a>
+{% endif %}
+
+<table class="table table-bordered bg-white">
+    <tr>
+        <th>ID</th>
+        <th>Phone Number</th>
+        <th>Plan</th>
+        <th>Status</th>
+        {% if session.get("role") == "admin" %}<th>Owner</th>{% endif %}
+        <th>Actions</th>
+    </tr>
+    {% for sim in sims %}
+    <tr>
+        <td>{{ sim.id }}</td>
+        <td>{{ sim.phone_number }}</td>
+        <td>{{ sim.plan.name }}</td>
+        <td>{{ sim.status }}</td>
+        {% if session.get("role") == "admin" %}<td>{{ sim.owner.username }}</td>{% endif %}
+        <td>
+            <a href="/sims/{{ sim.id }}" class="btn btn-sm btn-secondary">View</a>
+            {% if session.get("role") == "admin" %}
+                <a href="/sims/{{ sim.id }}/approve" class="btn btn-sm btn-success">Approve</a>
+                <a href="/sims/{{ sim.id }}/reject" class="btn btn-sm btn-warning">Reject</a>
+                <a href="/sims/{{ sim.id }}/delete" class="btn btn-sm btn-danger">Delete</a>
+            {% else %}
+                <a href="/sims/{{ sim.id }}/cancel" class="btn btn-sm btn-danger">Cancel</a>
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% endblock %}
