@@ -24,3 +24,5 @@ class Sim(db.Model):
     status = db.Column(db.String(20), default="pending")
     user_id = db.Column(db.Integer, db.ForeignKey("user.id"))
     plan_id = db.Column(db.Integer, db.ForeignKey("plan.id"))
+    plan = db.relationship("Plan")
+    owner = db.relationship("User")
