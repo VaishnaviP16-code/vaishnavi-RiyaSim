@@ -1,6 +1,7 @@
 from flask import Blueprint, render_template, request, redirect, flash
 from models import db, Plan
 from middleware.validators import check_plan_fields
+from middleware.auth import admin_required
 
 plans = Blueprint("plans", __name__)
 
@@ -12,6 +13,7 @@ def list_plans():
 
 
 @plans.route("/plans/add", methods=["GET", "POST"])
+@admin_required
 def add_plan():
     if request.method == "POST":
         error, values = check_plan_fields(
@@ -34,6 +36,7 @@ def add_plan():
 
 
 @plans.route("/plans/edit/<int:plan_id>", methods=["GET", "POST"])
+@admin_required
 def edit_plan(plan_id):
     plan = Plan.query.get_or_404(plan_id)
 
@@ -56,6 +59,7 @@ def edit_plan(plan_id):
 
 
 @plans.route("/plans/delete/<int:plan_id>")
+@admin_required
 def delete_plan(plan_id):
     plan = Plan.query.get_or_404(plan_id)
     db.session.delete(plan)
