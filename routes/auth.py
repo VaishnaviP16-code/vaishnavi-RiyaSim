@@ -1,5 +1,4 @@
 from flask import Blueprint, render_template, request, redirect, session, flash
-from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
 from models import db, User
 from middleware.validators import check_password_strength, check_username
@@ -41,17 +40,17 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        # WEAK (fixed later): query is still built by joining strings
-        query = f"SELECT id, username, role, password FROM user WHERE username = '{username}'"
-        result = db.session.execute(text(query)).fetchone()
+        user = User.query.filter_by(username=username).first()
 
-        if result and check_password_hash(result[3], password):
+        if user and check_password_hash(user.password, password):
             session.permanent = True
-            session["user_id"] = result[0]
-            session["username"] = result[1]
-            session["role"] = result[2]
+            session["user_id"] = user.id
+            session["username"] = user.username
+            session["role"] = user.role
             return redirect("/dashboard")
-        return "Invalid username or password"
+
+        flash("Invalid username or password")
+        return render_template("login.html")
 
     return render_template("login.html")
 
