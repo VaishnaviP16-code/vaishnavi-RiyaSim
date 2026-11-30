@@ -31,6 +31,7 @@ def login():
         result = db.session.execute(text(query)).fetchone()
 
         if result:
+            session.permanent = True
             session["user_id"] = result[0]
             session["username"] = result[1]
             session["role"] = result[2]
