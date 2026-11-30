@@ -1,5 +1,6 @@
-from flask import Blueprint, render_template, request, redirect
+from flask import Blueprint, render_template, request, redirect, flash
 from models import db, Plan
+from middleware.validators import check_plan_fields
 
 plans = Blueprint("plans", __name__)
 
@@ -13,12 +14,18 @@ def list_plans():
 @plans.route("/plans/add", methods=["GET", "POST"])
 def add_plan():
     if request.method == "POST":
-        plan = Plan(
-            name=request.form["name"],
-            price=request.form["price"],
-            data_gb=request.form["data_gb"],
-            validity_days=request.form["validity_days"],
+        error, values = check_plan_fields(
+            request.form["name"],
+            request.form["price"],
+            request.form["data_gb"],
+            request.form["validity_days"],
         )
+        if error:
+            flash(error)
+            return render_template("plan_form.html", plan=None)
+
+        name, price, data_gb, validity_days = values
+        plan = Plan(name=name, price=price, data_gb=data_gb, validity_days=validity_days)
         db.session.add(plan)
         db.session.commit()
         return redirect("/plans")
@@ -31,10 +38,17 @@ def edit_plan(plan_id):
     plan = Plan.query.get_or_404(plan_id)
 
     if request.method == "POST":
-        plan.name = request.form["name"]
-        plan.price = request.form["price"]
-        plan.data_gb = request.form["data_gb"]
-        plan.validity_days = request.form["validity_days"]
+        error, values = check_plan_fields(
+            request.form["name"],
+            request.form["price"],
+            request.form["data_gb"],
+            request.form["validity_days"],
+        )
+        if error:
+            flash(error)
+            return render_template("plan_form.html", plan=plan)
+
+        plan.name, plan.price, plan.data_gb, plan.validity_days = values
         db.session.commit()
         return redirect("/plans")
 
