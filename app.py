@@ -1,4 +1,5 @@
 from middleware.errors import register_error_handlers
+from middleware.auth import login_required
 from datetime import timedelta
 import os
 from dotenv import load_dotenv
@@ -33,6 +34,7 @@ def home():
 
 
 @app.route("/dashboard")
+@login_required
 def dashboard():
     return render_template("dashboard.html")
 
