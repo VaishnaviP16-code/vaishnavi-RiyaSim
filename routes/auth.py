@@ -2,7 +2,7 @@ from flask import Blueprint, render_template, request, redirect, session, flash
 from sqlalchemy import text
 from werkzeug.security import generate_password_hash, check_password_hash
 from models import db, User
-from middleware.validators import check_password_strength
+from middleware.validators import check_password_strength, check_username
 
 auth = Blueprint("auth", __name__)
 
@@ -10,15 +10,23 @@ auth = Blueprint("auth", __name__)
 @auth.route("/register", methods=["GET", "POST"])
 def register():
     if request.method == "POST":
-        username = request.form["username"]
+        username = request.form["username"].strip()
         password = request.form["password"]
+
+        error = check_username(username)
+        if error:
+            flash(error)
+            return render_template("register.html")
+
+        if User.query.filter_by(username=username).first():
+            flash("That username is already taken")
+            return render_template("register.html")
 
         problems = check_password_strength(password)
         if problems:
             flash("Password needs: " + ", ".join(problems))
             return render_template("register.html")
 
-        # WEAK (fixed later): no validation of the username
         user = User(username=username, password=generate_password_hash(password))
         db.session.add(user)
         db.session.commit()
