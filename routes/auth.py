@@ -1,6 +1,8 @@
-from flask import Blueprint, render_template, request, redirect, session
+from flask import Blueprint, render_template, request, redirect, session, flash
 from sqlalchemy import text
+from werkzeug.security import generate_password_hash, check_password_hash
 from models import db, User
+from middleware.validators import check_password_strength
 
 auth = Blueprint("auth", __name__)
 
@@ -11,8 +13,13 @@ def register():
         username = request.form["username"]
         password = request.form["password"]
 
-        # WEAK: no validation, password saved as plain text
-        user = User(username=username, password=password)
+        problems = check_password_strength(password)
+        if problems:
+            flash("Password needs: " + ", ".join(problems))
+            return render_template("register.html")
+
+        # WEAK (fixed later): no validation of the username
+        user = User(username=username, password=generate_password_hash(password))
         db.session.add(user)
         db.session.commit()
         return redirect("/login")
@@ -26,11 +33,11 @@ def login():
         username = request.form["username"]
         password = request.form["password"]
 
-        # WEAK: query built by joining strings, open to SQL injection
-        query = f"SELECT id, username, role FROM user WHERE username = '{username}' AND password = '{password}'"
+        # WEAK (fixed later): query is still built by joining strings
+        query = f"SELECT id, username, role, password FROM user WHERE username = '{username}'"
         result = db.session.execute(text(query)).fetchone()
 
-        if result:
+        if result and check_password_hash(result[3], password):
             session.permanent = True
             session["user_id"] = result[0]
             session["username"] = result[1]

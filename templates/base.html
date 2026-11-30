@@ -25,6 +25,11 @@
     </nav>
 
     <div class="container mt-4">
+        {% with messages = get_flashed_messages() %}
+            {% for message in messages %}
+                <div class="alert alert-danger">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
         {% block content %}{% endblock %}
     </div>
 </body>
