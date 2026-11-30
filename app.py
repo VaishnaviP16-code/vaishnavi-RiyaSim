@@ -1,13 +1,15 @@
+import os
+from dotenv import load_dotenv
 from flask import Flask, render_template
 from models import db
 from routes.auth import auth
 from routes.plans import plans
 from routes.sims import sims
+load_dotenv()
 
 app = Flask(__name__)
 
-# WEAK (on purpose): hard-coded secret key, to be fixed later
-app.config["SECRET_KEY"] = "riya123"
+app.config["SECRET_KEY"] = os.environ["SECRET_KEY"]
 app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///riya.db"
 
 db.init_app(app)
