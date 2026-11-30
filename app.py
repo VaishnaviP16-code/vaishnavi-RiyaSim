@@ -1,3 +1,4 @@
+from middleware.errors import register_error_handlers
 from datetime import timedelta
 import os
 from dotenv import load_dotenv
@@ -20,6 +21,7 @@ db.init_app(app)
 app.register_blueprint(auth)
 app.register_blueprint(plans)
 app.register_blueprint(sims)
+register_error_handlers(app)
 
 with app.app_context():
     db.create_all()
@@ -36,4 +38,4 @@ def dashboard():
 
 
 if __name__ == "__main__":
-    app.run(debug=True)
+    app.run(debug=False)
