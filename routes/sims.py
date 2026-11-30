@@ -1,5 +1,5 @@
 import random
-from flask import Blueprint, render_template, request, redirect, session
+from flask import Blueprint, render_template, request, redirect, session, flash
 from models import db, Sim, Plan
 
 sims = Blueprint("sims", __name__)
@@ -17,12 +17,17 @@ def list_sims():
 @sims.route("/sims/request", methods=["GET", "POST"])
 def request_sim():
     if request.method == "POST":
+        plan = Plan.query.filter_by(id=request.form["plan_id"]).first()
+        if plan is None:
+            flash("Please choose a valid plan")
+            return render_template("sim_request.html", plans=Plan.query.all())
+
         number = "08" + str(random.randint(10000000, 99999999))
         sim = Sim(
             phone_number=number,
             status="pending",
             user_id=session.get("user_id"),
-            plan_id=request.form["plan_id"],
+            plan_id=plan.id,
         )
         db.session.add(sim)
         db.session.commit()
