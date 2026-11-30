@@ -17,6 +17,7 @@ app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///riya.db"
 app.config["SESSION_COOKIE_HTTPONLY"] = True
 app.config["SESSION_COOKIE_SAMESITE"] = "Strict"
 app.config["PERMANENT_SESSION_LIFETIME"] = timedelta(minutes=30)
+app.config["SESSION_COOKIE_SECURE"] = True
 
 db.init_app(app)
 app.register_blueprint(auth)
@@ -40,4 +41,8 @@ def dashboard():
 
 
 if __name__ == "__main__":
-    app.run(debug=False)
+    app.run(
+        debug=False,
+        port=5443,
+        ssl_context=("certificates/cert.pem", "certificates/key.pem"),
+    )
