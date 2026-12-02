@@ -17,7 +17,7 @@ I built it as an individual project to show how a web application can be designe
 
 **Admin Features**
 - registration, login and logout
-- Plans: admins can add, edit and delete (full CRUD)
+- Plans: admins can add, edit and delete (CURD)
 - SIM cards: admins can view all SIMs and approve, reject or delete them
 - Dashboard showing the logged-in user and role
 
@@ -31,7 +31,7 @@ I built it as an individual project to show how a web application can be designe
 | 4 | XSS Prevention | Output escaping implemented to prevent Cross-Site Scripting.|
 | 5 | Access Control | Role-based access control and SIM ownership checks implemented to prevent IDOR. |
 | 6 | Session Management | Secure session cookies with a 30-minute expiry. |
-| 7 | Secret Management | Secret key stored securely in a private `.env` file. |
+| 7 | Secret Management | Secret key stored securely in a private .env file. |
 | 8 | Error Handling & Logging | Custom error pages, debug mode disabled, and errors logged to a file. |
 | 9 | HTTPS | Self-signed ssl, Http redirects to Https. |
 
@@ -159,11 +159,12 @@ Pytest and Bandit were used for testing.
 | **Tool** | **Type** | **Result** |
 | -------- | -------- | ---------- |
 | Pytest | Functional and security testing | All 8 tests passed |
-| Bandit | Static Application Security Testing (SAST) | [Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+| Bandit | Static Application Security Testing (SAST) | [Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.|
+
    Severity: Low   Confidence: High
    CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
    More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-   Location: routes\sims.py:28:28] |
+  Location: routes\sims.py:28:28] 
 
 ### Security Features Tested
 
@@ -207,8 +208,11 @@ Frameworks and Libraries Used: Flask, SQLAlchemy, Werkzeug, python-dotenv, Boots
 ### References
 
 [1] OWASP Foundation, "OWASP Top 10: https://owasp.org/Top10/.
-[2] Pallets, "Flask Documentation." https://flask.palletsprojects.com/. 
+
+[2] Pallets, "Flask Documentation." https://flask.palletsprojects.com/.
+
 [3] OWASP Foundation, "Password Storage Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html.
+
 [4] OWASP Foundation, "SQL Injection Prevention Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html.
+
 [5] PyCQA, "Bandit documentation." https://bandit.readthedocs.io/.
-[6] pytest-dev, "pytest documentation." https://docs.pytest.org/.
