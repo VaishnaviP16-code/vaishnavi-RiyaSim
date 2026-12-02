@@ -1,69 +1,73 @@
-# RIYA SIM - Secure SIM Card Management Web Application
+## Project Overview
 
-**Author:** [Your full name] | **Student ID:** [Your student ID]
-
-**Video demo:** [paste your unlisted YouTube link here]
-
-## Project title and overview
-
-RIYA SIM is a small web application where customers can browse mobile plans and request SIM cards, and an administrator can manage plans and approve or reject SIM requests.
+RIYA SIM is a small web application where customers can browse recharge plans and request SIM cards, and an administrator can manage plans and approve or reject SIM requests.
 
 I built it as an individual project to show how a web application can be designed and developed with security in mind. The first version was deliberately weak. I then fixed each weakness one by one and documented every fix. Its main security focus is password handling, access control and protection against injection attacks.
 
-- **Secure version:** branch `main`
-- **Weak "before" version:** branch `vulnerable-baseline` (also the tag `v0-vulnerable-baseline`)
+- **Secure version:** branch [main](https://github.com/VaishnaviP16-code/vaishnavi-RiyaSim/tree/main)
+- **Weak version (before):** branch [vulnerable-baseline](https://github.com/VaishnaviP16-code/vaishnavi-RiyaSim/tree/vulnerable-baseline)
 
-## Features and security objectives
+## Features 
+**Customer Features**
 
-**Features**
-
-- User registration, login and logout
-- Two roles: **customer** and **admin**
-- Plans: everyone can view; admins can add, edit and delete (full CRUD)
-- SIM cards: customers request a SIM, view their own SIMs and cancel them; admins can view all SIMs and approve, reject or delete them
+- registration, login and logout
+- Plans: customer can view
+- SIM cards: customers request a SIM, view their own SIMs and cancel them
 - Dashboard showing the logged-in user and role
 
-**Security improvements** (details and code in [SECURITY.md](SECURITY.md))
+**Admin Features**
+- registration, login and logout
+- Plans: admins can add, edit and delete (full CRUD)
+- SIM cards: admins can view all SIMs and approve, reject or delete them
+- Dashboard showing the logged-in user and role
 
-- Passwords hashed with scrypt and a password strength rule
-- Input validation on all forms
-- Protection against SQL injection (parameterised queries)
-- Protection against XSS (output escaping)
-- Role-based access control and a SIM ownership check (no IDOR)
-- Secure session cookies with a 30-minute expiry
-- Secret key kept in a private `.env` file
-- Custom error pages, debug mode off, errors logged to a file
-- HTTPS (self-signed certificate)
+## Security improvements
+
+| # | Security Feature | Implementation |
+|---|------------------|----------------|
+| 1 | Password Hashing | Passwords hashed using scrypt with a password strength rule. |
+| 2 | Input Validation | Input validation implemented on all forms. |
+| 3 | SQL Injection | Parameterised queries used to prevent SQL injection attacks. |
+| 4 | XSS Prevention | Output escaping implemented to prevent Cross-Site Scripting.|
+| 5 | Access Control | Role-based access control and SIM ownership checks implemented to prevent IDOR. |
+| 6 | Session Management | Secure session cookies with a 30-minute expiry. |
+| 7 | Secret Management | Secret key stored securely in a private `.env` file. |
+| 8 | Error Handling & Logging | Custom error pages, debug mode disabled, and errors logged to a file. |
+| 9 | HTTPS | Self-signed ssl, Http redirects to Https. |
+
+For detailed before/after comparisons see [SECURITY.md](https://github.com/........add link)
 
 ## Project structure
 
 ```
 vaishnavi-RiyaSim/
 ├── middleware/        # security helpers
-│   ├── auth.py        # login_required and admin_required checks
+│   ├── auth.py        # login required and admin required checks
 │   ├── errors.py      # custom error pages and error logging
 │   └── validators.py  # password and input validation
 ├── models/            # database tables (User, Plan, Sim)
-├── routes/            # pages grouped by feature
+├── routes/            # pages consisting feature
 │   ├── auth.py        # register, login, logout
-│   ├── plans.py       # plans CRUD
+│   ├── plans.py       # CRUD
 │   └── sims.py        # SIM requests and approval
 ├── static/            # CSS
 ├── templates/         # HTML pages
 ├── tests/             # pytest tests
 ├── docs/screenshots/  # evidence screenshots
 ├── .env.example       # example settings (no real secrets)
-├── .gitignore
+├── .gitignore         # ignored files
 ├── app.py             # starts the application
-├── requirements.txt   # Python packages
+├── requirements.txt   # Python packages needed
 ├── seed.py            # fills the database with demo data
-├── README.md
+├── README.md          # reading data
 └── SECURITY.md        # before and after for each fix
 ```
-
 ## Setup and installation
 
-These steps are for Windows with PowerShell. You need Python 3.13 and Git.
+**Prerequisites**
+- Python 3.13
+- SQLAlchemy
+- Git
 
 1. **Clone the repository**
 
@@ -99,19 +103,11 @@ These steps are for Windows with PowerShell. You need Python 3.13 and Git.
    python -c "import secrets; print(secrets.token_hex(32))"
    ```
 
-   The passwords need at least 12 characters with upper and lower case letters, a number and a symbol.
+   The passwords needs 12 characters with upper and lower case letters, a number and a symbol.
 
 5. **Create the HTTPS certificate** (self-signed). Git for Windows includes OpenSSL:
 
-   ```
-   New-Item -ItemType Directory -Force certificates
-   $gitroot = Split-Path (Split-Path (Get-Command git).Source)
-   $ssl = (Get-ChildItem $gitroot -Recurse -Filter openssl.exe | Select-Object -First 1).FullName
-   $env:OPENSSL_CONF = (Get-ChildItem $gitroot -Recurse -Filter openssl.cnf | Select-Object -First 1).FullName
-   & $ssl req -x509 -newkey rsa:2048 -nodes -keyout certificates\key.pem -out certificates\cert.pem -days 365 -subj "/CN=localhost"
-   ```
-
-   On other systems, the same thing is: `openssl req -x509 -newkey rsa:2048 -nodes -keyout certificates/key.pem -out certificates/cert.pem -days 365 -subj "/CN=localhost"`
+   `openssl req -x509 -newkey rsa:2048 -nodes -keyout certificates/key.pem -out certificates/cert.pem -days 365 -subj "/CN=localhost"`
 
 6. **Create the database with demo data**
 
@@ -119,83 +115,100 @@ These steps are for Windows with PowerShell. You need Python 3.13 and Git.
    python seed.py
    ```
 
-   This creates an `admin` account and a `customer1` account (with the passwords from `.env`) and three sample plans.
-
 7. **Run the app**
 
    ```
    python app.py
    ```
+8. **Access the application**
 
-   Open **https://127.0.0.1:5443**. The browser warns about the certificate because it is self-signed. Choose **Advanced**, then **Proceed**.
+- HTTPS: https://127.0.0.1:5443
+- HTTP: http://127.0.0.1:5000 (redirects to HTTPS)
 
-**Troubleshooting:** On some Windows laptops, Smart App Control blocks small compiled files inside SQLAlchemy, and Python stops with "DLL load failed". Deleting those files makes SQLAlchemy use its plain-Python code instead:
+## Usage 
 
-```
-Get-ChildItem venv\Lib\site-packages\sqlalchemy -Recurse -Filter *.pyd | Remove-Item
-```
+**Regular User**
 
-## Usage guidelines
+1. Go to [https://127.0.0.1:5443](https://127.0.0.1:5443).
+2. Click Register to create a new customer account.
+3. Log in using your customer credentials.
+4. Navigate to the Plans page to view available SIM plans.
+5. Go to the SIMs page and request a new SIM.
+6. View your requested and approved SIMs.
+7. Cancel a SIM if required.
+8. Your session automatically expires after 30 minutes.
 
-- **Register** a new customer from the Register link. The password must meet the rules above.
-- **Log in** as a customer to see **Plans**, request a SIM on the **SIMs** page, view your SIMs and cancel one.
-- **Log in as `admin`** to add, edit or delete plans, and to approve, reject or delete any SIM request.
-- Customers cannot open admin pages or other customers' SIMs; the app shows a "403 permission" page.
-- Your session ends automatically after 30 minutes.
+**Admin User**
 
-## Security improvements
+1. Log in using the admin account.
+2. Navigate to the Plans page to add, edit or delete SIM plans.
+3. Manage SIM requests by approving or rejecting them.
+4. View and delete any SIM request.
+5. Access admin pages for user and SIM management.
 
-A short list is below; every fix has its before and after code in **[SECURITY.md](SECURITY.md)**.
+**Access Control**
+
+1. Customers cannot access admin pages.
+2. Customers cannot view or manage other customers' SIMs.
+3. Unauthorized access displays a 403 error page.
+
+## Testing
+
+Pytest and Bandit were used for testing.
+
+| **Tool** | **Type** | **Result** |
+| -------- | -------- | ---------- |
+| Pytest | Functional and security testing | All 8 tests passed |
+| Bandit | Static Application Security Testing (SAST) | [Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.
+   Severity: Low   Confidence: High
+   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
+   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
+   Location: routes\sims.py:28:28] |
+
+### Security Features Tested
+
+| **Feature** | **Test** | **Result** |
+| ----------- | -------- | ---------- |
+| Password Security | Weak password submission and stored password verification | Weak passwords rejected and passwords stored as hashes |
+| Access Control | Customer accessing an admin page | Access denied |
+| Access Control | Customer accessing another customer's SIM | Access denied |
+| SQL Injection | SQL injection attempt in login form | Injection attempt unsuccessful |
+| Functional Testing | Admin adding a new plan | Test passed |
+| Functional Testing | Customer requesting a SIM | Test passed |
+| Functional Testing | Customer login | Test passed |
+
+### Known Limitations
+
+| **Issue** | **Reason** |
+| --------- | ---------- |
+| CSRF Protection | No CSRF tokens are implemented. SameSite=Strict cookies provide partial protection. |
+| Self-Signed Certificate | Browsers display security warnings because the HTTPS certificate is self-signed. |
+| Static Analysis Finding | Bandit reports one low-severity B311 finding because random is used to generate phone numbers in routes/sims.py. |
+
+### Security improvements
 
 | Area | Improvement |
 |---|---|
 | Authentication | scrypt password hashing, password strength rule, same message for wrong user or password |
-| Authorization | Admin-only routes, SIM ownership check |
-| Session management | HttpOnly, SameSite=Strict, Secure, 30-minute lifetime, secret key from `.env` |
-| Data validation | Allow-list checks on usernames and plan fields, plan existence check |
+| Authorization | Admin only routes, SIM ownership check |
+| Session management | HttpOnly, SameSite(Strict), Secure, 30-minute lifetime, secret key from .env |
+| Data validation | Allow-list checks on usernames, plan existence check |
 | Injection and XSS | Parameterised ORM queries, template escaping |
-| Error handling | Debug off, custom error pages, errors in `app.log` |
-| Transport | HTTPS with a self-signed certificate |
+| Error handling | Debug off, custom error pages, errors in app.log |
+| HTTPS | HTTPS with a self-signed certificate |
 
-**Not implemented:** CSRF tokens, rate limiting, security headers and audit logging. These are listed as known limitations in SECURITY.md.
+### My Contributions
 
-## Testing process
+ I designed and developed the application myself. I first created a baseline version with security weaknesses, then identified and fixed those issues one by one. I also documented the security improvements(Authentication, Authorization, Secure Session Management, Input Validation, Protection against Injection Attacks, HTTPS), wrote test cases to check the application, and managed the project commits.
+For learning and guidance on Python, Flask and Git, I referred to MySirG and Apna College YouTube channels.
 
-Install the testing tools, then run them:
+Frameworks and Libraries Used: Flask, SQLAlchemy, Werkzeug, python-dotenv, Bootstrap 5.3.3, pytest and Bandit.
 
-```
-python -m pip install pytest bandit
-python -m pytest -v
-python -m bandit -r app.py seed.py middleware models routes
-```
+### References
 
-- **Functional tests (pytest):** login, adding a plan as admin, and requesting a SIM as a customer.
-- **Security tests (pytest), three features:**
-  1. Password security: weak passwords are rejected and stored passwords are hashed.
-  2. Access control: a customer cannot open an admin page or another customer's SIM.
-  3. SQL injection: an injection attempt in the login form does not log anyone in.
-- **Result:** all 8 tests pass.
-- **Static analysis (Bandit):** [write your result here, for example: one low-severity finding (B311, `random` used for phone numbers in `routes/sims.py`), noted as an area for improvement].
-
-Screenshots of the tests and the before/after checks are in `docs/screenshots` and are shown in SECURITY.md.
-
-## Contributions and references
-
-**My contributions:** I designed and built the application, wrote the weak baseline version, applied and documented each security fix, wrote the tests, and made the commits. I used an AI assistant (Claude) for guidance on Flask, Git and secure coding practices, and I have declared this in my report.
-
-**Frameworks and libraries:** Flask, Flask-SQLAlchemy and SQLAlchemy, Werkzeug, python-dotenv, Bootstrap 5.3.3, pytest, Bandit.
-
-**References**
-
-[1] OWASP Foundation, "OWASP Top 10:2021," 2021. [Online]. Available: https://owasp.org/Top10/. Accessed: Dec. 2026.
-
-[2] Pallets, "Flask Documentation." [Online]. Available: https://flask.palletsprojects.com/. Accessed: Dec. 2026.
-
-[3] OWASP Foundation, "Password Storage Cheat Sheet." [Online]. Available: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html. Accessed: Dec. 2026.
-
-[4] OWASP Foundation, "SQL Injection Prevention Cheat Sheet." [Online]. Available: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html. Accessed: Dec. 2026.
-
-[5] PyCQA, "Bandit documentation." [Online]. Available: https://bandit.readthedocs.io/. Accessed: Dec. 2026.
-
-[6] pytest-dev, "pytest documentation." [Online]. Available: https://docs.pytest.org/. Accessed: Dec. 2026.
-
+[1] OWASP Foundation, "OWASP Top 10: https://owasp.org/Top10/.
+[2] Pallets, "Flask Documentation." https://flask.palletsprojects.com/. 
+[3] OWASP Foundation, "Password Storage Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html.
+[4] OWASP Foundation, "SQL Injection Prevention Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html.
+[5] PyCQA, "Bandit documentation." https://bandit.readthedocs.io/.
+[6] pytest-dev, "pytest documentation." https://docs.pytest.org/.
