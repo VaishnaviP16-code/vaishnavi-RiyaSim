@@ -161,10 +161,10 @@ Pytest and Bandit were used for testing.
 | Pytest | Functional and security testing | All 8 tests passed |
 | Bandit | Static Application Security Testing (SAST) | [Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.|
 
-   Severity: Low   Confidence: High
-   CWE: CWE-330 (https://cwe.mitre.org/data/definitions/330.html)
-   More Info: https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random
-  Location: routes\sims.py:28:28] 
+   Bandit - Severity: Low, Confidence: High
+   [CWE: CWE-330](https://cwe.mitre.org/data/definitions/330.html)
+   [More Info:](https://bandit.readthedocs.io/en/1.9.4/blacklists/blacklist_calls.html#b311-random)
+  Location: routes\sims.py:28:28
 
 ### Security Features Tested
 
@@ -207,12 +207,8 @@ Frameworks and Libraries Used: Flask, SQLAlchemy, Werkzeug, python-dotenv, Boots
 
 ### References
 
-[1] OWASP Foundation, "OWASP Top 10: https://owasp.org/Top10/.
-
-[2] Pallets, "Flask Documentation." https://flask.palletsprojects.com/.
-
-[3] OWASP Foundation, "Password Storage Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html.
-
-[4] OWASP Foundation, "SQL Injection Prevention Cheat Sheet." https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html.
-
-[5] PyCQA, "Bandit documentation." https://bandit.readthedocs.io/.
+- OWASP Foundation, OWASP Top 10: https://owasp.org/Top10/.
+- Pallets, Flask Documentation. https://flask.palletsprojects.com/.
+- OWASP Foundation, Password Storage Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html.
+- OWASP Foundation, SQL Injection Prevention Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html.
+- PyCQA, Bandit documentation. https://bandit.readthedocs.io/.
