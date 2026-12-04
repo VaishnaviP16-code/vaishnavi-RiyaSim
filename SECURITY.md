@@ -196,7 +196,6 @@ def add_plan():
 
 @sims.route("/sims/<int:sim_id>")
 def sim_detail(sim_id):
-    # WEAK: any logged-in user can open any SIM by changing the number
     sim = Sim.query.get_or_404(sim_id)
 ```
 
