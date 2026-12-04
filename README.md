@@ -35,11 +35,10 @@ I built it as an individual project to show how a web application can be designe
 | 8 | Error Handling & Logging | Custom error pages, debug mode disabled, and errors logged to a file. |
 | 9 | HTTPS | Self-signed ssl, Http redirects to Https. |
 
-For detailed before/after comparisons see [SECURITY.md](https://github.com/........add link)
+For detailed before/after comparisons see [SECURITY.md](https://github.com/VaishnaviP16-code/vaishnavi-RiyaSim/blob/main/SECURITY.md)
 
 ## Project structure
 
-```
 vaishnavi-RiyaSim/
 ├── middleware/        # security helpers
 │   ├── auth.py        # login required and admin required checks
@@ -61,7 +60,7 @@ vaishnavi-RiyaSim/
 ├── seed.py            # fills the database with demo data
 ├── README.md          # reading data
 └── SECURITY.md        # before and after for each fix
-```
+
 ## Setup and installation
 
 **Prerequisites**
