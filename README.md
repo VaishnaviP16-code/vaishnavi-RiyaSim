@@ -158,7 +158,7 @@ Pytest and Bandit were used for testing.
 | **Tool** | **Type** | **Result** |
 | -------- | -------- | ---------- |
 | Pytest | Functional and security testing | All 8 tests passed |
-| Bandit | Static Application Security Testing (SAST) | [Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.|
+| Bandit | Static Application Security Testing (SAST) | Issue: [B311:blacklist] Standard pseudo-random generators are not suitable for security/cryptographic purposes.|
 
    Bandit - Severity: Low, Confidence: High
    [CWE: CWE-330](https://cwe.mitre.org/data/definitions/330.html)
@@ -206,6 +206,8 @@ Frameworks and Libraries Used: Flask, SQLAlchemy, Werkzeug, python-dotenv, Boots
 
 ### References
 
+- Emmet, Emmet Cheat Sheet. Emmet Documentation. https://docs.emmet.io/cheat-sheet/.
+- W3Schools, W3Schools Online Web Tutorials. https://www.w3schools.com/.
 - OWASP Foundation, OWASP Top 10: https://owasp.org/Top10/.
 - Pallets, Flask Documentation. https://flask.palletsprojects.com/.
 - OWASP Foundation, Password Storage Cheat Sheet. https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html.
